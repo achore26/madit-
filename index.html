@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madit Hotel — Siaya, Kenya</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <img src="logo.png" alt="Madit Hotel" />
+        <span>MADIT HOTEL</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#rooms" onclick="closeMenu()">Rooms & Suites</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#amenities" onclick="closeMenu()">Amenities</a></li>
+        <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+      </ul>
+      <a href="tel:+254757967720" class="btn btn-outline nav-cta">Call to Book</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <h1>MADIT HOTEL</h1>
+      <p class="hero-sub">Restaurant &amp; Coffee House</p>
+      <p class="hero-desc">Your home away from home in the heart of Siaya — comfortable rooms, warm hospitality, and a coffee house to savour every moment.</p>
+      <div class="hero-actions">
+        <a href="#rooms" class="btn btn-primary">Explore Rooms</a>
+        <a href="#reservation" class="btn btn-outline-light">Make a Reservation</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS STRIP -->
+  <section class="highlights">
+    <div class="container">
+      <div class="highlight-item">
+        <div class="highlight-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <div>
+          <h4>Prime Location</h4>
+          <p>Opposite Siaya County Referral Hospital on the Siaya–Rang'la road — easy to find, easy to reach.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+        </div>
+        <div>
+          <h4>Comfortable Rooms</h4>
+          <p>Clean, well-furnished rooms with en-suite bathrooms designed for your rest and comfort.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <div>
+          <h4>Restaurant &amp; Coffee House</h4>
+          <p>Enjoy great meals and freshly brewed coffee in our on-site restaurant and coffee house.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <h4>Warm Hospitality</h4>
+          <p>Our friendly team is available around the clock to make your stay truly memorable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-images">
+        <div class="about-img-main"></div>
+        <div class="about-img-secondary"></div>
+      </div>
+      <div class="about-content">
+        <p class="section-label">Welcome to Madit</p>
+        <h2>A warm welcome in the heart of Siaya.</h2>
+        <p>Madit Hotel is a well-established hospitality destination in Siaya, Kenya. Situated opposite Siaya County Referral Hospital along the Siaya–Rang'la road, we are the go-to place for travellers, business guests, and locals seeking a comfortable, affordable, and welcoming stay.</p>
+        <p>Beyond accommodation, we house a vibrant <strong>Restaurant &amp; Coffee House</strong> where guests can enjoy delicious meals, snacks, and premium coffee — all served with the warmth Madit is known for.</p>
+        <div class="about-badges">
+          <div class="badge">
+            <strong>24/7</strong>
+            <span>Reception</span>
+          </div>
+          <div class="badge">
+            <strong>En-Suite</strong>
+            <span>All Rooms</span>
+          </div>
+          <div class="badge">
+            <strong>On-Site</strong>
+            <span>Restaurant</span>
+          </div>
+          <div class="badge">
+            <strong>Free</strong>
+            <span>Parking</span>
+          </div>
+        </div>
+        <a href="#reservation" class="btn btn-primary">Book Your Stay</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section class="rooms" id="rooms">
+    <div class="container">
+      <p class="section-label center">Comfortable &amp; Affordable</p>
+      <h2 class="center">Our Rooms</h2>
+      <p class="section-intro center">Every room at Madit Hotel is fitted with quality bedding, en-suite facilities, and thoughtful touches to ensure a restful stay.</p>
+
+      <div class="rooms-grid">
+
+        <!-- Single Room -->
+        <div class="room-card" id="room-single">
+          <div class="room-img-wrap">
+            <img src="images/room-single.jpg" alt="Single Room" loading="lazy" />
+            <div class="room-badge">Single Room</div>
+          </div>
+          <div class="room-info">
+            <h3>Single Room</h3>
+            <p>A cosy, well-appointed single room perfect for solo travellers and short business stays. Comes with a comfortable bed, en-suite bathroom with sink, and large curtained windows for natural light.</p>
+            <ul class="room-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Single bed with quality linen
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                En-suite bathroom with mirror
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Complimentary Madit water
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                24/7 reception &amp; security
+              </li>
+            </ul>
+            <div class="room-footer">
+              <a href="#reservation" class="btn btn-primary btn-sm">Book Now</a>
+              <a href="tel:+254757967720" class="btn btn-ghost btn-sm">Enquire</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standard Double -->
+        <div class="room-card" id="room-double">
+          <div class="room-img-wrap">
+            <img src="images/room-double.jpg" alt="Standard Double Room" loading="lazy" />
+            <div class="room-badge">Standard Double</div>
+          </div>
+          <div class="room-info">
+            <h3>Standard Double Room</h3>
+            <p>Spacious and bright, our Standard Double Room features a comfortable double bed with elegant curtains, a work desk, and an en-suite bathroom. Ideal for couples or guests who appreciate extra space.</p>
+            <ul class="room-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Double bed with premium linen
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Work desk &amp; chair
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                En-suite bathroom
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Complimentary Madit water
+              </li>
+            </ul>
+            <div class="room-footer">
+              <a href="#reservation" class="btn btn-primary btn-sm">Book Now</a>
+              <a href="tel:+254757967720" class="btn btn-ghost btn-sm">Enquire</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deluxe Room -->
+        <div class="room-card" id="room-deluxe">
+          <div class="room-img-wrap">
+            <img src="images/room-deluxe.jpg" alt="Deluxe Room" loading="lazy" />
+            <div class="room-badge">Deluxe</div>
+          </div>
+          <div class="room-info">
+            <h3>Deluxe Room</h3>
+            <p>Our most spacious offering — the Deluxe Room features a large double bed with bedside tables, decorative canopy-style curtains, and a refined interior with marble-finish floors. A premium stay at an honest price.</p>
+            <ul class="room-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                King-size bed with side tables
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Decorative drape curtains
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Marble-finish flooring
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                En-suite bathroom &amp; complimentary water
+              </li>
+            </ul>
+            <div class="room-footer">
+              <a href="#reservation" class="btn btn-primary btn-sm">Book Now</a>
+              <a href="tel:+254757967720" class="btn btn-ghost btn-sm">Enquire</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section class="amenities" id="amenities">
+    <div class="container">
+      <p class="section-label center">What We Offer</p>
+      <h2 class="center">Facilities &amp; Amenities</h2>
+      <p class="section-intro center">Everything you need for a comfortable and enjoyable stay — all under one roof.</p>
+      <div class="amenities-grid">
+        <div class="amenity-card">
+          <div class="amenity-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+          <h4>Restaurant &amp; Coffee House</h4>
+          <p>Enjoy freshly prepared local and continental meals alongside premium coffee — open to hotel guests and walk-ins.</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h4>Free Parking</h4>
+          <p>Spacious, secure on-site parking available free of charge for all hotel guests throughout your stay.</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h4>24/7 Reception</h4>
+          <p>Our front desk team is always on hand — day or night — to assist with check-in, enquiries, and anything you need.</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4>Security</h4>
+          <p>Round-the-clock security ensures your safety and peace of mind throughout your entire stay at Madit Hotel.</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
+          <h4>Wi-Fi Access</h4>
+          <p>Stay connected with complimentary Wi-Fi available throughout the hotel premises for all guests.</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h4>En-Suite Rooms</h4>
+          <p>Every room comes with a private en-suite bathroom fitted with a sink, mirror, shower, and all essential amenities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFFEE HOUSE HIGHLIGHT -->
+  <section class="coffee-highlight">
+    <div class="coffee-img"></div>
+    <div class="coffee-content">
+      <p class="section-label light">On-Site Dining</p>
+      <h2>Madit Restaurant &amp; Coffee House</h2>
+      <p>More than just a place to sleep — Madit is a destination. Our outdoor coffee house and restaurant offers a relaxed atmosphere where guests and locals come together over great food and freshly brewed coffee.</p>
+      <p>Whether it's a morning cup before a busy day, a business lunch, or a casual evening meal, our team is ready to serve you with a smile.</p>
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <p class="section-label center">Take a Look Inside</p>
+      <h2 class="center">Gallery</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item tall"><img src="images/exterior-front.jpg" alt="Madit Hotel exterior" loading="lazy" /></div>
+        <div class="gallery-item"><img src="images/room-standard-desk.jpg" alt="Standard room" loading="lazy" /></div>
+        <div class="gallery-item"><img src="images/bathroom.jpg" alt="En-suite bathroom" loading="lazy" /></div>
+        <div class="gallery-item"><img src="images/room-standard-2.jpg" alt="Standard room" loading="lazy" /></div>
+        <div class="gallery-item tall"><img src="images/hotel-sign.jpg" alt="Madit Hotel sign" loading="lazy" /></div>
+        <div class="gallery-item"><img src="images/room-standard-3.jpg" alt="Room interior" loading="lazy" /></div>
+        <div class="gallery-item"><img src="images/interior-light.jpg" alt="Room lighting" loading="lazy" /></div>
+        <div class="gallery-item"><img src="images/reception.jpg" alt="Reception" loading="lazy" /></div>
+        <div class="gallery-item"><img src="images/room-single-sink.jpg" alt="Single room with sink" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section class="reservation" id="reservation">
+    <div class="container">
+      <p class="section-label center">Book Direct &amp; Save</p>
+      <h2 class="center">Make a Reservation</h2>
+      <p class="section-intro center">Fill in the form below and we will get back to you to confirm your booking. You can also call or WhatsApp us directly on <a href="tel:+254757967720" style="color:var(--red); font-weight:600;">0757 967 720</a>.</p>
+      <form class="reservation-form" action="mailto:hotelmadit@gmail.com" method="POST" enctype="text/plain">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" name="phone" placeholder="e.g. 0712 345 678" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Check-in Date</label>
+            <input type="date" name="checkin" required />
+          </div>
+          <div class="form-group">
+            <label>Check-out Date</label>
+            <input type="date" name="checkout" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Room Type</label>
+            <select name="room" required>
+              <option value="" disabled selected>Select a room</option>
+              <option value="Single Room">Single Room</option>
+              <option value="Standard Double">Standard Double Room</option>
+              <option value="Deluxe Room">Deluxe Room</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select name="guests">
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4+">4+ Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Special Requests (optional)</label>
+          <textarea name="message" rows="3" placeholder="Any special requirements or requests..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Send Reservation Request</button>
+        <p class="form-note">Or reach us directly: <a href="mailto:hotelmadit@gmail.com">hotelmadit@gmail.com</a> &nbsp;|&nbsp; <a href="tel:+254757967720">0757 967 720</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Madit Hotel" />
+          <div>
+            <span class="footer-name">MADIT HOTEL</span>
+            <span class="footer-tagline">Restaurant &amp; Coffee House</span>
+          </div>
+        </div>
+        <p>A warm, comfortable, and affordable hotel in Siaya, Kenya. Whether you're here for business or leisure, Madit Hotel is your home away from home.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://wa.me/254757967720" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.543 4.066 1.497 5.779L0 24l6.394-1.68A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.37l-.36-.213-3.724.977.994-3.634-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reservation">Reservations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        <ul class="contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Siaya–Rang'la Road, Opp. Siaya County Referral Hospital, Siaya, Kenya
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <a href="tel:+254757967720">0757 967 720</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:hotelmadit@gmail.com">hotelmadit@gmail.com</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Open 24 hours, 7 days a week
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-map">
+      <iframe
+        src="https://maps.google.com/maps?q=Siaya+County+Referral+Hospital+Siaya+Kenya&output=embed"
+        width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+        title="Madit Hotel Location">
+      </iframe>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Madit Hotel, Restaurant &amp; Coffee House. All rights reserved. &nbsp;|&nbsp; Siaya, Kenya</p>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      hamburger.classList.toggle('active');
+    });
+
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      hamburger.classList.remove('active');
+    }
+
+    // Set min date for reservation form
+    const today = new Date().toISOString().split('T')[0];
+    document.querySelectorAll('input[type="date"]').forEach(el => el.min = today);
+  </script>
+
+</body>
+</html>
