@@ -62,7 +62,7 @@
         </div>
         <div>
           <h4>Prime Location</h4>
-          <p>Opposite Siaya County Referral Hospital on the Siaya–Rang'la road — easy to find, easy to reach.</p>
+          <p>Opposite Siaya County Referral Hospital on the Siaya Ndere Road — easy to find, easy to reach.</p>
         </div>
       </div>
       <div class="highlight-item">
@@ -105,7 +105,7 @@
       <div class="about-content">
         <p class="section-label">Welcome to Madit</p>
         <h2>A warm welcome in the heart of Siaya.</h2>
-        <p>Madit Hotel is a well-established hospitality destination in Siaya, Kenya. Situated opposite Siaya County Referral Hospital along the Siaya–Rang'la road, we are the go-to place for travellers, business guests, and locals seeking a comfortable, affordable, and welcoming stay.</p>
+        <p>Madit Hotel is a well-established hospitality destination in Siaya, Kenya. Situated opposite Siaya County Referral Hospital along the Siaya Ndere Road, we are the go-to place for travellers, business guests, and locals seeking a comfortable, affordable, and welcoming stay.</p>
         <p>Beyond accommodation, we house a vibrant <strong>Restaurant &amp; Coffee House</strong> where guests can enjoy delicious meals, snacks, and premium coffee — all served with the warmth Madit is known for.</p>
         <div class="about-badges">
           <div class="badge">
@@ -147,6 +147,7 @@
           </div>
           <div class="room-info">
             <h3>Single Room</h3>
+            <div class="room-price">KSh 2,000 <span>/ night</span></div>
             <p>A cosy, well-appointed single room perfect for solo travellers and short business stays. Comes with a comfortable bed, en-suite bathroom with sink, and large curtained windows for natural light.</p>
             <ul class="room-features">
               <li>
@@ -167,7 +168,7 @@
               </li>
             </ul>
             <div class="room-footer">
-              <a href="#reservation" class="btn btn-primary btn-sm">Book Now</a>
+              <a href="#reservation" class="btn btn-primary btn-sm" data-room="Single Room">Book Now</a>
               <a href="tel:+254757967720" class="btn btn-ghost btn-sm">Enquire</a>
             </div>
           </div>
@@ -201,7 +202,7 @@
               </li>
             </ul>
             <div class="room-footer">
-              <a href="#reservation" class="btn btn-primary btn-sm">Book Now</a>
+              <a href="#reservation" class="btn btn-primary btn-sm" data-room="Standard Double">Book Now</a>
               <a href="tel:+254757967720" class="btn btn-ghost btn-sm">Enquire</a>
             </div>
           </div>
@@ -215,6 +216,7 @@
           </div>
           <div class="room-info">
             <h3>Deluxe Room</h3>
+            <div class="room-price">KSh 3,000 <span>/ night</span></div>
             <p>Our most spacious offering — the Deluxe Room features a large double bed with bedside tables, decorative canopy-style curtains, and a refined interior with marble-finish floors. A premium stay at an honest price.</p>
             <ul class="room-features">
               <li>
@@ -235,7 +237,7 @@
               </li>
             </ul>
             <div class="room-footer">
-              <a href="#reservation" class="btn btn-primary btn-sm">Book Now</a>
+              <a href="#reservation" class="btn btn-primary btn-sm" data-room="Deluxe Room">Book Now</a>
               <a href="tel:+254757967720" class="btn btn-ghost btn-sm">Enquire</a>
             </div>
           </div>
@@ -335,7 +337,7 @@
       <p class="section-label center">Book Direct &amp; Save</p>
       <h2 class="center">Make a Reservation</h2>
       <p class="section-intro center">Fill in the form below and we will get back to you to confirm your booking. You can also call or WhatsApp us directly on <a href="tel:+254757967720" style="color:var(--red); font-weight:600;">0757 967 720</a>.</p>
-      <form class="reservation-form" action="mailto:hotelmadit@gmail.com" method="POST" enctype="text/plain">
+      <form class="reservation-form" id="reservationForm" novalidate>
         <div class="form-row">
           <div class="form-group">
             <label>Full Name</label>
@@ -348,23 +350,8 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Check-in Date</label>
-            <input type="date" name="checkin" required />
-          </div>
-          <div class="form-group">
-            <label>Check-out Date</label>
-            <input type="date" name="checkout" required />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Room Type</label>
-            <select name="room" required>
-              <option value="" disabled selected>Select a room</option>
-              <option value="Single Room">Single Room</option>
-              <option value="Standard Double">Standard Double Room</option>
-              <option value="Deluxe Room">Deluxe Room</option>
-            </select>
+            <label>Email Address (optional)</label>
+            <input type="email" name="email" placeholder="your@email.com" />
           </div>
           <div class="form-group">
             <label>Number of Guests</label>
@@ -376,11 +363,44 @@
             </select>
           </div>
         </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Check-in Date</label>
+            <input type="date" name="checkin" id="checkinDate" required />
+          </div>
+          <div class="form-group">
+            <label>Check-out Date</label>
+            <input type="date" name="checkout" id="checkoutDate" required />
+          </div>
+        </div>
+        <div class="nights-badge" id="nightsBadge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <span id="nightsText"></span>
+        </div>
+        <div class="form-group full">
+          <label>Room Type</label>
+          <select name="room" id="roomSelect" required>
+            <option value="" disabled selected>Select a room</option>
+            <option value="Single Room">Single Room</option>
+            <option value="Standard Double">Standard Double Room</option>
+            <option value="Deluxe Room">Deluxe Room</option>
+          </select>
+        </div>
         <div class="form-group full">
           <label>Special Requests (optional)</label>
           <textarea name="message" rows="3" placeholder="Any special requirements or requests..."></textarea>
         </div>
-        <button type="submit" class="btn btn-primary btn-full">Send Reservation Request</button>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Send Email Request
+          </button>
+          <button type="button" class="btn btn-whatsapp btn-full" id="whatsappBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.543 4.066 1.497 5.779L0 24l6.394-1.68A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.37l-.36-.213-3.724.977.994-3.634-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>
+            Book via WhatsApp
+          </button>
+        </div>
+        <div class="form-toast" id="formToast"></div>
         <p class="form-note">Or reach us directly: <a href="mailto:hotelmadit@gmail.com">hotelmadit@gmail.com</a> &nbsp;|&nbsp; <a href="tel:+254757967720">0757 967 720</a></p>
       </form>
     </div>
@@ -426,7 +446,7 @@
         <ul class="contact-list">
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-            Siaya–Rang'la Road, Opp. Siaya County Referral Hospital, Siaya, Kenya
+            Siaya Ndere Road, Opp. Siaya County Referral Hospital, Siaya, Kenya
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
@@ -455,6 +475,40 @@
     </div>
   </footer>
 
+  <!-- FLOATING WHATSAPP CHAT -->
+  <div class="wa-float" id="waFloat">
+    <div class="wa-popup" id="waPopup" aria-hidden="true">
+      <div class="wa-popup-header">
+        <div class="wa-popup-avatar">
+          <img src="logo.png" alt="Madit Hotel" />
+          <span class="wa-online-dot"></span>
+        </div>
+        <div class="wa-popup-info">
+          <strong>Madit Hotel</strong>
+          <span>Typically replies quickly</span>
+        </div>
+        <button class="wa-popup-close" id="waClose" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="wa-popup-body">
+        <div class="wa-bubble">
+          <p>Hello! 👋 Welcome to <strong>Madit Hotel</strong>.</p>
+          <p>How can we help you today? We're happy to assist with room enquiries, reservations, or anything else.</p>
+          <span class="wa-bubble-time">Madit Hotel</span>
+        </div>
+      </div>
+      <a href="https://wa.me/254757967720?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20Madit%20Hotel." target="_blank" rel="noopener" class="wa-popup-cta">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.543 4.066 1.497 5.779L0 24l6.394-1.68A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.37l-.36-.213-3.724.977.994-3.634-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>
+        Start Chat on WhatsApp
+      </a>
+    </div>
+    <button class="wa-btn" id="waBtn" aria-label="Chat with us on WhatsApp">
+      <svg class="wa-icon-chat" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.543 4.066 1.497 5.779L0 24l6.394-1.68A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.37l-.36-.213-3.724.977.994-3.634-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>
+      <svg class="wa-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
   <script>
     // Navbar scroll effect
     const navbar = document.getElementById('navbar');
@@ -475,9 +529,179 @@
       hamburger.classList.remove('active');
     }
 
-    // Set min date for reservation form
+    // ── FLOATING WHATSAPP CHAT ─────────────────────────────────────────
+    const waFloat = document.getElementById('waFloat');
+    const waPopup = document.getElementById('waPopup');
+    const waBtn   = document.getElementById('waBtn');
+    const waClose = document.getElementById('waClose');
+
+    function openWaPopup() {
+      waPopup.classList.add('open');
+      waPopup.setAttribute('aria-hidden', 'false');
+      waFloat.classList.add('popup-open');
+    }
+    function closeWaPopup() {
+      waPopup.classList.remove('open');
+      waPopup.setAttribute('aria-hidden', 'true');
+      waFloat.classList.remove('popup-open');
+    }
+
+    waBtn.addEventListener('click', function () {
+      waPopup.classList.contains('open') ? closeWaPopup() : openWaPopup();
+    });
+    waClose.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeWaPopup();
+    });
+    // Close popup when clicking outside
+    document.addEventListener('click', function (e) {
+      if (!waFloat.contains(e.target)) closeWaPopup();
+    });
+
+    // ── RESERVATION FORM ENHANCEMENTS ──────────────────────────────────
+
+    // Set today as min date for both date inputs
     const today = new Date().toISOString().split('T')[0];
-    document.querySelectorAll('input[type="date"]').forEach(el => el.min = today);
+    const checkinDate  = document.getElementById('checkinDate');
+    const checkoutDate = document.getElementById('checkoutDate');
+    checkinDate.min  = today;
+    checkoutDate.min = today;
+
+    // Nights calculator
+    const nightsBadge = document.getElementById('nightsBadge');
+    const nightsText  = document.getElementById('nightsText');
+
+    function updateNights() {
+      const ci = new Date(checkinDate.value);
+      const co = new Date(checkoutDate.value);
+      if (checkinDate.value && checkoutDate.value && co > ci) {
+        const n = Math.round((co - ci) / 86400000);
+        nightsText.textContent = n === 1 ? '1 Night' : n + ' Nights';
+        nightsBadge.classList.add('visible');
+      } else {
+        nightsBadge.classList.remove('visible');
+      }
+    }
+
+    checkinDate.addEventListener('change', function () {
+      // Push checkout min to the day after check-in
+      const next = new Date(this.value);
+      next.setDate(next.getDate() + 1);
+      const nextStr = next.toISOString().split('T')[0];
+      checkoutDate.min = nextStr;
+      if (checkoutDate.value && checkoutDate.value <= this.value) {
+        checkoutDate.value = nextStr;
+      }
+      updateNights();
+    });
+
+    checkoutDate.addEventListener('change', updateNights);
+
+    // Room pre-selection from "Book Now" buttons on room cards
+    document.querySelectorAll('[data-room]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const room = this.dataset.room;
+        setTimeout(function () {
+          const sel = document.getElementById('roomSelect');
+          if (sel && room) sel.value = room;
+        }, 350);
+      });
+    });
+
+    // Helpers
+    function getFormData() {
+      const f = document.getElementById('reservationForm');
+      return {
+        name:     f.querySelector('[name="name"]').value.trim(),
+        phone:    f.querySelector('[name="phone"]').value.trim(),
+        email:    f.querySelector('[name="email"]').value.trim(),
+        checkin:  f.querySelector('[name="checkin"]').value,
+        checkout: f.querySelector('[name="checkout"]').value,
+        room:     f.querySelector('[name="room"]').value,
+        guests:   f.querySelector('[name="guests"]').value,
+        message:  f.querySelector('[name="message"]').value.trim()
+      };
+    }
+
+    function validate(d) {
+      if (!d.name)     return 'Please enter your full name.';
+      if (!d.phone)    return 'Please enter your phone / WhatsApp number.';
+      if (!d.checkin)  return 'Please select a check-in date.';
+      if (!d.checkout) return 'Please select a check-out date.';
+      if (!d.room)     return 'Please select a room type.';
+      return null;
+    }
+
+    function showToast(msg, success) {
+      const t = document.getElementById('formToast');
+      t.textContent = msg;
+      t.className = 'form-toast ' + (success ? 'success' : 'error') + ' visible';
+      t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function fmtDate(d) {
+      if (!d) return 'N/A';
+      return new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function nightCount(d) {
+      if (!d.checkin || !d.checkout) return 'N/A';
+      return Math.round((new Date(d.checkout) - new Date(d.checkin)) / 86400000);
+    }
+
+    // Email submission
+    document.getElementById('reservationForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const d   = getFormData();
+      const err = validate(d);
+      if (err) { showToast(err, false); return; }
+
+      const body = [
+        'Reservation Request \u2014 Madit Hotel',
+        '',
+        'Name: '     + d.name,
+        'Phone/WhatsApp: ' + d.phone,
+        'Email: '    + (d.email || 'Not provided'),
+        '',
+        'Room Type: ' + d.room,
+        'Guests: '   + d.guests,
+        'Check-in: ' + fmtDate(d.checkin),
+        'Check-out: '+ fmtDate(d.checkout),
+        'Duration: ' + nightCount(d) + ' night(s)',
+        '',
+        'Special Requests: ' + (d.message || 'None')
+      ].join('\n');
+
+      const subject = encodeURIComponent('Reservation Request \u2014 ' + d.name);
+      window.open('mailto:hotelmadit@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(body));
+      showToast('Your email request has been prepared — please send it from your email client. We\'ll confirm shortly!', true);
+    });
+
+    // WhatsApp booking
+    document.getElementById('whatsappBtn').addEventListener('click', function () {
+      const d   = getFormData();
+      const err = validate(d);
+      if (err) { showToast(err, false); return; }
+
+      const msg = [
+        '*Madit Hotel \u2014 Reservation Request*',
+        '',
+        '*Name:* '    + d.name,
+        '*Phone:* '   + d.phone,
+        '*Email:* '   + (d.email || 'Not provided'),
+        '',
+        '*Room:* '    + d.room,
+        '*Guests:* '  + d.guests,
+        '*Check-in:* '+ fmtDate(d.checkin),
+        '*Check-out:*'+ fmtDate(d.checkout),
+        '*Duration:* '+ nightCount(d) + ' night(s)',
+        '',
+        '*Special Requests:* ' + (d.message || 'None')
+      ].join('\n');
+
+      window.open('https://wa.me/254757967720?text=' + encodeURIComponent(msg));
+      showToast('Opening WhatsApp with your booking details. We\'ll confirm your reservation as soon as possible!', true);
+    });
   </script>
 
 </body>
